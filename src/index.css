@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 330 30% 98%;
+    --foreground: 192 45% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 192 45% 12%;
+
+    --primary: 178 55% 28%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 178 55% 34%;
+
+    --secondary: 338 58% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 330 22% 94%;
+    --muted-foreground: 192 12% 42%;
+
+    --accent: 338 62% 54%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 330 16% 88%;
+    --ring: 178 55% 28%;
+    --radius: 1rem;
+
+    --section-muted: 330 28% 96%;
+    --section-dark: 192 48% 10%;
+    --section-dark-fg: 330 20% 98%;
+
+    --shadow-card: 0 1px 2px hsl(192 30% 20% / 0.04), 0 8px 24px hsl(338 40% 40% / 0.06);
+    --shadow-card-hover: 0 4px 12px hsl(178 40% 30% / 0.08), 0 20px 40px hsl(338 40% 40% / 0.1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  ::selection {
+    background: hsl(338 58% 46% / 0.2);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section-py {
+    @apply py-20 md:py-28;
+  }
+
+  .bg-section-muted {
+    background: hsl(var(--section-muted));
+  }
+
+  .bg-section-dark {
+    background: hsl(var(--section-dark));
+  }
+
+  .text-section-dark-fg {
+    color: hsl(var(--section-dark-fg));
+  }
+
+  .font-display {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .mesh-hero {
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, hsl(338 58% 46% / 0.35), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 90% 10%, hsl(178 55% 38% / 0.4), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, hsl(178 55% 22% / 0.5), transparent 55%),
+      linear-gradient(155deg, hsl(192 48% 12%) 0%, hsl(178 50% 22%) 45%, hsl(338 45% 32%) 100%);
+  }
+
+  .grid-dots {
+    background-image: radial-gradient(hsl(0 0% 100% / 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .nav-glass {
+    @apply border border-border/60 bg-card/85 backdrop-blur-xl shadow-card;
+  }
+
+  .stat-cell {
+    @apply rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-md;
+  }
+
+  .timeline-line {
+    @apply absolute left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-primary/40 via-secondary/30 to-transparent;
+  }
+
+  .timeline-dot {
+    @apply absolute left-0 top-2 h-[23px] w-[23px] rounded-full border-[3px] border-card bg-primary shadow-[0_0_0_4px_hsl(var(--primary)/0.15)];
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-px w-0 bg-current transition-all duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2 {
+    animation: none;
+  }
+}
